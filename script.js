@@ -153,63 +153,13 @@ function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-// 検索・フィルタリング処理と描画
-function renderResults(resetLimit = false) {
-  if (!resultsContainer || !searchInput || !resultCount) return;
-
-  if (resetLimit) {
-    currentDisplayLimit = INITIAL_DISPLAY_COUNT;
-  }
-
-  const query = searchInput.value.trim();
-
-  currentFilteredData = quotesData.filter(item => {
-    const matchCat = selectedCategory === 'all' || item.category === selectedCategory;
-    const matchQuery = !query ||
-      item.text.toLowerCase().includes(query.toLowerCase()) ||
-      item.episode.toLowerCase().includes(query.toLowerCase()) ||
-      item.category.toLowerCase().includes(query.toLowerCase());
-    return matchCat && matchQuery;
-  });
-
-  resultCount.textContent = `${currentFilteredData.length} 件`;
-
-  if (currentFilteredData.length === 0) {
-    resultsContainer.innerHTML = `
-      <div class="md-card p-8 text-center text-slate-400 text-sm">
-        該当するセリフが見つかりません
-      </div>
-    `;
-    if (loadMoreContainer) loadMoreContainer.classList.add('hidden'); 
-    return;
-  }
-
-  const dataToDisplay = currentFilteredData.slice(0, currentDisplayLimit);
-
-  resultsContainer.innerHTML = dataToDisplay.map(item => {
-    let displayText = item.text;
-    if (query) {
-      const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
-      displayText = displayText.replace(regex, '<mark class="highlight">$1</mark>');
-    }
-
-    const badgeClass = item.category === '育成ストーリー' ? 'badge-training' : 'badge-chara';
-    const borderClass = item.category === '育成ストーリー' ? 'border-red-300' : 'border-amber-300';
-
-    return `
-      <div class="md-card p-4 border-l-4 ${borderClass}">
-        <div class="flex flex-wrap items-center gap-2 mb-1.5">
-          <span class="${badgeClass} text-xs font-bold px-2.5 py-0.5 rounded-md">
-            ${item.category}｜${item.episode}
-          </span>
-          <span class="text-xs text-slate-400 font-mono">${item.timestamp}</span>
-        </div>
-        <p class="text-slate-800 text-sm sm:text-base leading-relaxed">${displayText}</p>
-      </div>
-    `;
-  }).join('');
-
-  if (loadMoreContainer && remainingCountSpan) {
+156 | // 検索・フィルタリング処理と描画        ← ここから選択
+157 | function renderResults(resetLimit = false) {
+    |   ...（省略）...
+220 |   }
+221 | }                                          ← ここまで選択
+222 | 
+223 | // イベントリスナーの登録                  ← これは残す！  if (loadMoreContainer && remainingCountSpan) {
     const remainingCount = currentFilteredData.length - currentDisplayLimit;
     if (remainingCount > 0) {
       loadMoreContainer.classList.remove('hidden');
