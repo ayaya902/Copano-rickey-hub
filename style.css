@@ -59,3 +59,292 @@ mark.highlight {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* ==========================================
+   関連サイト一覧カード（開運・風水モダン）
+   ========================================== */
+.rk-links-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+  border-top: 4px solid #facc15;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  padding: 24px;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 右上の風水羅盤透かし */
+.rk-luopan-watermark {
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 156px;
+  height: 156px;
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 1.2s ease, opacity 0.4s ease;
+}
+
+.rk-links-card:hover .rk-luopan-watermark {
+  transform: rotate(22.5deg);
+  opacity: 0.18;
+}
+
+.rk-links-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ヘッダー部分 */
+.rk-links-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rk-header-luopan {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 0.7s ease;
+}
+
+.rk-links-card:hover .rk-header-luopan {
+  transform: rotate(45deg);
+}
+
+.rk-links-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+.rk-links-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.rk-links-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+/* 上段：ウマ娘公式メインバナー */
+.rk-official-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #fcd34d;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.rk-official-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+}
+
+/* 赤背景×白黒の太極図アイコン */
+.rk-taiji-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e11d1d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(225, 29, 29, 0.28);
+}
+
+.rk-taiji-svg {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rk-official-banner:hover .rk-taiji-svg {
+  transform: rotate(180deg);
+}
+
+.rk-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.rk-banner-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1px 7px;
+  border-radius: 9999px;
+  margin-bottom: 4px;
+}
+
+.rk-banner-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.rk-banner-desc {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.rk-arrow-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(217, 119, 6, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.rk-official-banner:hover .rk-arrow-circle {
+  transform: translate(2px, -2px);
+  background: #f59e0b;
+  color: #ffffff;
+}
+
+/* 下段：2列タイル（netkeiba / JBISサーチ） */
+.rk-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+}
+
+.rk-sub-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rk-sub-tile--netkeiba:hover {
+  transform: translateY(-2px);
+  background: #eff6ff;
+  border-color: #93c5fd;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.1);
+}
+
+.rk-sub-tile--jbis:hover {
+  transform: translateY(-2px);
+  background: #fff7ed;
+  border-color: #fdba74;
+  box-shadow: 0 6px 14px rgba(234, 88, 12, 0.1);
+}
+
+.rk-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.rk-tile-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rk-tile-icon--blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.rk-tile-icon--orange {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.rk-tile-arrow {
+  font-size: 13px;
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.rk-sub-tile--netkeiba:hover .rk-tile-arrow {
+  transform: translate(2px, -2px);
+  color: #2563eb;
+}
+
+.rk-sub-tile--jbis:hover .rk-tile-arrow {
+  transform: translate(2px, -2px);
+  color: #ea580c;
+}
+
+.rk-tile-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.rk-tile-desc {
+  font-size: 0.71rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+/* 極端に狭いスマホ画面では下段を1列にして崩れを防止 */
+@media (max-width: 380px) {
+  .rk-sub-grid {
+    grid-template-columns: 1fr;
+  }
+}
